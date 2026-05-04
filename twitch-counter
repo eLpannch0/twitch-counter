@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#counter {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 5px 10px;
+  border-radius: 14px;
+
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+
+  color: #ffffff;
+  font-size: 36px;
+  font-weight: 900;
+
+  text-shadow:
+    0 0 4px #000,
+    0 0 12px #9146ff,
+    0 0 22px #38bdf8;
+
+  animation: breathe 2.4s ease-in-out infinite;
+}
+
+#icon {
+  width: 32px;
+  height: 32px;
+  filter:
+    drop-shadow(0 0 5px #000)
+    drop-shadow(0 0 10px #9146ff)
+    drop-shadow(0 0 18px #9146ff);
+
+  animation: twitchPulse 1.7s ease-in-out infinite;
+}
+
+#count {
+  min-width: 45px;
+}
+
+.flash {
+  animation: flashPop 0.55s ease-out;
+}
+
+@keyframes twitchPulse {
+  0% { transform: scale(1) rotate(-3deg); opacity: 0.9; }
+  50% { transform: scale(1.16) rotate(3deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-3deg); opacity: 0.9; }
+}
+
+@keyframes breathe {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+@keyframes flashPop {
+  0% { transform: scale(1); filter: brightness(1); }
+  40% { transform: scale(1.35); filter: brightness(1.8); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="counter">
+  <img id="icon" src="https://cdn-icons-png.flaticon.com/512/5968/5968819.png" />
+  <span id="count">168</span>
+</div>
+
+<script>
+/*
+  ВАЖНО:
+  Это GitHub-версия. Число пока ручное.
+  Для автоматического Twitch-счётчика лучше StreamElements Overlay URL.
+*/
+
+const MANUAL_COUNT = 168;
+
+function setCount(value) {
+  const count = document.getElementById("count");
+  const counter = document.getElementById("counter");
+
+  count.textContent = value;
+
+  counter.classList.remove("flash");
+  void counter.offsetWidth;
+  counter.classList.add("flash");
+}
+
+setCount(MANUAL_COUNT);
+</script>
+
+</body>
+</html>
