@@ -20,13 +20,7 @@ html, body {
 
   display: flex;
   align-items: center;
-  gap: 8px;
-
-  padding: 5px 10px;
-  border-radius: 14px;
-
-  background: rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(8px);
+  gap: 7px;
 
   color: #ffffff;
   font-size: 36px;
@@ -41,8 +35,8 @@ html, body {
 }
 
 #icon {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   filter:
     drop-shadow(0 0 5px #000)
     drop-shadow(0 0 10px #9146ff)
@@ -83,30 +77,44 @@ html, body {
 
 <div id="counter">
   <img id="icon" src="https://cdn-icons-png.flaticon.com/512/5968/5968819.png" />
-  <span id="count">168</span>
+  <span id="count">...</span>
 </div>
 
 <script>
-/*
-  ВАЖНО:
-  Это GitHub-версия. Число пока ручное.
-  Для автоматического Twitch-счётчика лучше StreamElements Overlay URL.
-*/
+const TWITCH_CHANNEL = "elpannch0";
+let lastCount = null;
 
-const MANUAL_COUNT = 168;
+async function updateFollowers() {
+  try {
+    const url = `https://decapi.me/twitch/followcount/${TWITCH_CHANNEL}?cache=${Date.now()}`;
+    const response = await fetch(url);
+    const text = await response.text();
 
-function setCount(value) {
-  const count = document.getElementById("count");
-  const counter = document.getElementById("counter");
+    const newCount = parseInt(text.replace(/\D/g, ""), 10);
 
-  count.textContent = value;
+    if (!Number.isFinite(newCount)) {
+      document.getElementById("count").textContent = "168";
+      return;
+    }
 
-  counter.classList.remove("flash");
-  void counter.offsetWidth;
-  counter.classList.add("flash");
+    const counter = document.getElementById("counter");
+
+    if (lastCount !== null && newCount > lastCount) {
+      counter.classList.remove("flash");
+      void counter.offsetWidth;
+      counter.classList.add("flash");
+    }
+
+    lastCount = newCount;
+    document.getElementById("count").textContent = newCount;
+
+  } catch (e) {
+    document.getElementById("count").textContent = lastCount ?? "168";
+  }
 }
 
-setCount(MANUAL_COUNT);
+updateFollowers();
+setInterval(updateFollowers, 60000);
 </script>
 
 </body>
